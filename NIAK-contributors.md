@@ -3,9 +3,11 @@ NIAK is developed by the [SIMEXP lab](http://simexp-lab.org), located at "[Unit√
 * [Pierre Bellec](http://simexp-lab.org/brainwiki/doku.php?id=pierrebellec)
 * [Christian Dansereau](https://github.com/cdansereau) 
 * [Yassine Benhajali](https://github.com/yassinebha) 
+* [Sebastian Urchs](https://github.com/surchs)
+* [Fran√ßois Chouinard-Decorte](https://github.com/francoischouinard)
 * [Felix Carbonell](http://felixmiguelc.googlepages.com) 
 * [Vincent Perlbarg](http://www.imed.jussieu.fr/fr/outils/affiche_personne.php?pers_id=95) 
-* [Claude Lepage]()http://www.bic.mni.mcgill.ca/users/claude/ 
+* [Claude Lepage](http://www.bic.mni.mcgill.ca/users/claude/)
 * [Andrew Janke](https://github.com/andrewjanke) 
 * [Vladimir Fonov](http://www.bic.mni.mcgill.ca/~vfonov/) 
 * [Jussi Tohka](http://www.cs.tut.fi/~jupeto/) 
