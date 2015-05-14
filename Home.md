@@ -3,3 +3,4 @@ This wiki hosts some resources for the developpers of the NIAK project. Document
  * The **[milestones of the project](Niak-Milestones)**
  * The **[release notes](Niak-Releases)**
  * The **[list of contributors](Niak-Contributors)**
+ * The **[Notes and hacks for developers](Niak-Hack)**
