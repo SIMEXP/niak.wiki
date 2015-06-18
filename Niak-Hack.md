@@ -38,7 +38,7 @@ Run the job, and it will start the debugging mode after stopping in the breakpoi
   psom_run_job (job)
 ```
 
-## Useful command
+## Find problems in a comparison test
 
 When running niak_test, to check if csv files have outputs different than 1.0000 or 0.0000
 
