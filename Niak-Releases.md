@@ -1,6 +1,3 @@
-#summary A summary of the changes for each release
-#labels Distribution,Documentation,Featured
-
 ## Release "ammo" 0.7.1 (2013-08) 
 This release corresponds to NIAK version 1887 and PSOM version 760 (release 1.0.2), as numbered by the subversion repository. This is an update on the 0.7.0 release where the version of PSOM (1.0.1) had a bug in the update feature. The default of FLAG_NU_CORRECT in the slice timing brick was also set to off, because for a reason that is unknown at this time this operation behaves differently on different computational platforms. With default parameters, the three pipelines released as part of NIAK 0.7.1 have been successfully tested for reproducibility on two different computational platforms (Ubuntu 12.04 vs CentOS 5.5, both with Octave 3.6.2 and minc-toolkit 0.3.18). The tests were performed both within and between platforms.
 
