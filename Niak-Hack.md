@@ -1,3 +1,7 @@
+## How to do a Niak release
+Niak has its releasing utilities inside the `util/` directory
+[[Here is how to use it|RELEASING NIAK]]
+
 ## Debugging NIAK Pipelines
 
 First check for failed jobs in the logs folder:
