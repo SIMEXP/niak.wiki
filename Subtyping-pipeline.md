@@ -21,7 +21,7 @@ These inputs must be specified in a structure, with required subfields for `data
 ### Individual maps
 These maps can be any type of preprocessed map (for example, rmap_part or stability_maps generated from `niak_brick_scores_fmri`). N.B. The pipeline assumes there is only one (1) mnc.gz or nii.gz per subject.
 
-To grab the individual maps, you will have to build a structure. For example:  
+To grab the individual maps, we will have to build a structure. For example:  
 `files_in.data.subject1 = 'data/subject1_session1_stability_maps.mnc.gz';`  
 `files_in.data.subject2 = 'data/subject2_session1_stability_maps.mnc.gz';`
 
@@ -45,5 +45,34 @@ The first option is the name of the folder where the results will be stored. Not
 
 The second option is the scale of the networks specified in `files_in.data` (e.g. a brain partition of 5 networks is considered to be at scale 5). Example:  
 `opt.scale = 5;`
+
+There is the option to regress out confounding variables during the generation of the stack maps, prior to subtyping. N.B. The confounding variables that are specified in the option must correspond to variables within the model file.  For example:  
+`opt.stack.regress_conf = {'Gender', 'Age'}; % Regress out variables gender and age from stack maps`
+
+**Subtyping options**
+There are several options that may be specified for the subtyping part of the pipeline.  These options must be specified in the structure "opt.subtype".
+* Number of subtypes to extract. For example:  
+`opt.subtype.nb_subtype = 5; % We will extract 5 subtypes`
+* The model for the subtype map. For example:  
+`opt.subtype.sbt_map_type = 'median'; % We will ask the subtype volumes to be created based on the median of the data.
+* The following flag turns on/off the generation of a contingency table and subsequent calculation of Cramer's V and Chi-2 statistics:  
+`opt.subtype.flag_stats = true;`
+* The index of the group column in `files_in.model` on which the contingency table is built.
+`opt.subtype.group_col = 3; % the variable of interest in column 3 of the csv`
+
+**Association options**
+There are also several options that may be specified for the association testing part of the pipeline.  These options must be specified in the structure "opt.association".
+* Scale
+* qFDR
+* Type of FDR correction
+* Contrast
+* Interaction
+* Normalization
+
+## Outputs
+A number a subfolders and files are created in the "opt.folder_out" directory. In the following, EXT will denote the extension associated with the file type of the functional images, e.g. ".nii" or ".nii.gz" for nifti. An exhaustive description of the outputs follows. Most of them may not be of interest. 
+
+A subfolder will be generated for each network (e.g. If 7 networks were tested, there will be 7 subfolders labeled "network_1", "network_2" ... "network_7"). Each subfolder will contain:
+* `network_<number>_stack.mat` : 
 
 
