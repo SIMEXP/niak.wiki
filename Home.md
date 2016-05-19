@@ -2,3 +2,4 @@ This wiki hosts some resources for the developpers of the NIAK project. Document
  * The **[release notes](Niak-Releases)**
  * The **[list of contributors](Niak-Contributors)**
  * The **[Notes and hacks for developers](Niak-Hack)**
+ * The **[subtyping pipeline](https://github.com/SIMEXP/niak/wiki/Subtyping-pipeline)**
