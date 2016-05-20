@@ -2,7 +2,7 @@
 The goal of this pipeline is to cluster subjects together based on similarity on a given measure (e.g. functional connectivity, cortical thickness, etc) and then perform subsequent statistical analyses.
 
 The steps of the pipeline are as follows:
-* **Preprocessing of the data to create a "stack" map as input for the rest of the pipeline**, with the option of regressing confounds prior to subtyping. The stack map contains a Subjects x Voxels x Networks array.  See [niak_brick_network_stack.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_brick_network_stack.m) for more info.
+* **Preprocessing of the data to create a "stack" map per network as input for the rest of the pipeline**, with the option of regressing confounds prior to subtyping. The stack map contains a Subjects x Voxels array.  See [niak_brick_network_stack.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_brick_network_stack.m) for more info.
 * **Generating the similarity matrix**, a Subjects x Subjects matrix to illustrate how similar subjects are to one another and how subjects can be clustered together.  See [niak_brick_similarity_matrix.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_brick_similarity_matrix.m) for more info.
 * **Clustering the subjects to form subtypes (or subgroups) within the dataset**  See [niak_brick_subtyping.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_brick_subtyping.m) for more info.
 * **Calculating the subtype "weights" for each subject**, a measure of the strength of the association between each subject to a given subtype.  See [niak_brick_subtype_weight.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_brick_subtype_weight.m) for more info.
@@ -35,7 +35,7 @@ To specify the mask, add a subfield for the mask to the `files_in` structure. Fo
 The model file is a .csv file containing demographic information, including variables of interest and confound variables, for each subject specified in `files_in.data`.  This input is optional.
 
 To specify the model files, add a subfield to the `files_in` structure. For example:  
-`files_in.mask = 'data/model.csv';`
+`files_in.model = 'data/model.csv';`
 
 ## Options
 The different options are passed through fields in the structure "opt".  
@@ -73,6 +73,8 @@ There are also several options that may be specified for the association testing
 A number a subfolders and files are created in the "opt.folder_out" directory. In the following, EXT will denote the extension associated with the file type of the functional images, e.g. ".nii" or ".nii.gz" for nifti. An exhaustive description of the outputs follows. Most of them may not be of interest. 
 
 A subfolder will be generated for each network (e.g. If 7 networks were tested, there will be 7 subfolders labeled "network_1", "network_2" ... "network_7"). Each subfolder will contain:
-* `network_<number>_stack.mat` : 
+* `network_<number>_stack.mat` : a .mat file that contains two variables: (1) provenance, a structure that contains information about the subjects, model, and volume; (2) stack, a Subjects x Voxels array.
+* `network_<number>_similarity_matrix.mat` : a .mat file that contains four variables: (1) provenance; (2) hier, a 2D array defining a hierarchy; (3) sim_matrix, a Subjects x Subjects array; (4) subj_order, a vector containing the order defines a permutation on the subjects as defined by "hier" when splitting the subjects backward.
+* `network_<number>_subtype.mat` : a .mat file that contains five variables: (1) provenance; (2) hier; (3) opt, a structure describing options that the user specified; (4) part, a vector where PART(I) = J if the object I is in the class J; (5) sub, a structure containing arrays for different maps.
 
 
