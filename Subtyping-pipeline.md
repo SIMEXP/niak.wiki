@@ -73,8 +73,24 @@ There are also several options that may be specified for the association testing
 A number a subfolders and files are created in the "opt.folder_out" directory. In the following, EXT will denote the extension associated with the file type of the functional images, e.g. ".nii" or ".nii.gz" for nifti. An exhaustive description of the outputs follows. Most of them may not be of interest. 
 
 A subfolder will be generated for each network (e.g. If 7 networks were tested, there will be 7 subfolders labeled "network_1", "network_2" ... "network_7"). Each subfolder will contain:
+
+**By default**
 * `network_<number>_stack.mat` : a .mat file that contains two variables: (1) provenance, a structure that contains information about the subjects, model, and volume; (2) stack, a Subjects x Voxels array.
 * `network_<number>_similarity_matrix.mat` : a .mat file that contains four variables: (1) provenance; (2) hier, a 2D array defining a hierarchy; (3) sim_matrix, a Subjects x Subjects array; (4) subj_order, a vector containing the order defines a permutation on the subjects as defined by "hier" when splitting the subjects backward.
 * `network_<number>_subtype.mat` : a .mat file that contains five variables: (1) provenance; (2) hier; (3) opt, a structure describing options that the user specified; (4) part, a vector where PART(I) = J if the object I is in the class J; (5) sub, a structure containing arrays for different maps.
+* `similarity_matrix.pdf` : a .pdf illustrating a Subjects x Subjects correlation matrix
+* `dendrogram.pdf` : a .pdf illustrating the clustering of the subjects
+* `grand_mean.nii.gz` : a 3D map illustrating the mean connectivity within the network across all subjects
+* `grand_std.nii.gz` : a 3D map illustrating the standard deviation of the connectivity within the network across all subjects
+* `mean_subtype.nii.gz` : a 4D map illustrating the mean connectivity within the network for each subtype
+* `ttest_subtype.nii.gz` : a 4D map illustrating the statistical difference in a t-test between each subtype and all other subtypes
+* `eff_subtype.nii.gz` : a 4D map illustrating the effect size of the difference between each subtype and all other subtypes
+
+
+**Optional : The following will only be generated if `opt.subtype.flag_stats = true`**
+* `group_stats.mat` : a .mat file that contains two variables: (1) model, a structure containing information about the subjects; (2) stats, a structure with results from Chi-2 and Cramer's V tests.
+* `chi2_contingency_table.csv` : a .csv file that contains a contingency table based on user-specified options
+* `pie_chart_<number>.pdf` : a .pdf illustrating the proportions of subjects within subtypes. 
+
 
 
