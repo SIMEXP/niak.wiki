@@ -72,6 +72,17 @@ There are also several options that may be specified for the association testing
 ## Outputs
 A number a subfolders and files are created in the "opt.folder_out" directory. In the following, EXT will denote the extension associated with the file type of the functional images, e.g. ".nii" or ".nii.gz" for nifti. An exhaustive description of the outputs follows. Most of them may not be of interest. 
 
+* `subtype_weights.mat` : a .mat file containing a single variable `weight_mat`. `Weight_mat` is a 3D Subjects x Subtypes x Networks array that contains the weights for each subject for each subtype and each network.
+* `sbt_weights_net_<number>.csv` : a .csv containing the weights for each subject for each subject per network. For N networks, N .csv's will be generated.
+* `fig_sbt_weights_net_<number>.pdf` : a .pdf illustrating the weights matrix per network. For N networks, N .pdf's will be generated.
+* `fig_association_net_<number>.pdf` : a .pdf illustrating the association between subtype weights and variables of interest. For N networks, N .pdf's will be generated.
+* `results_overview.csv` : a .csv detailing significant or non-significant results from the association testing.
+* `association_stats.mat` : a .mat file containing results from statistics generated from the association testing.
+
+### Logs
+The `logs` folder keeps track of all the execution of the pipeline (see below the section on pipeline management). This folder needs to be left intact at all time. It contains all the logs of the pipeline execution, but no results directly relevant to the subtypes.
+
+### Subfolders per network
 A subfolder will be generated for each network (e.g. If 7 networks were tested, there will be 7 subfolders labeled "network_1", "network_2" ... "network_7"). Each subfolder will contain:
 
 **By default**
@@ -86,11 +97,9 @@ A subfolder will be generated for each network (e.g. If 7 networks were tested, 
 * `ttest_subtype.nii.gz` : a 4D map illustrating the statistical difference in a t-test between each subtype and all other subtypes
 * `eff_subtype.nii.gz` : a 4D map illustrating the effect size of the difference between each subtype and all other subtypes
 
-
 **Optional : The following will only be generated if `opt.subtype.flag_stats = true`**
 * `group_stats.mat` : a .mat file that contains two variables: (1) model, a structure containing information about the subjects; (2) stats, a structure with results from Chi-2 and Cramer's V tests.
 * `chi2_contingency_table.csv` : a .csv file that contains a contingency table based on user-specified options
 * `pie_chart_<number>.pdf` : a .pdf illustrating the proportions of subjects within subtypes. 
-
 
 
