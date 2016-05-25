@@ -1,7 +1,7 @@
 # Overview of the subtyping pipeline
 The goal of this pipeline is to cluster subjects together based on similarity on a given measure (e.g. functional connectivity, cortical thickness, etc) and then perform subsequent statistical analyses.
 
-The steps of the pipeline are as follows:
+The steps of the [niak_pipeline_subtype.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_pipeline_subtype.m) are as follows:
 * **Preprocessing of the data to create a "stack" map per network as input for the rest of the pipeline**, with the option of regressing confounds prior to subtyping. The stack map contains a Subjects x Voxels array.  See [niak_brick_network_stack.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_brick_network_stack.m) for more info.
 * **Generating the similarity matrix**, a Subjects x Subjects matrix to illustrate how similar subjects are to one another and how subjects can be clustered together.  See [niak_brick_similarity_matrix.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_brick_similarity_matrix.m) for more info.
 * **Clustering the subjects to form subtypes (or subgroups) within the dataset**  See [niak_brick_subtyping.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_brick_subtyping.m) for more info.
