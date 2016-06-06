@@ -3,7 +3,6 @@ The goal of this pipeline is to cluster subjects together based on similarity on
 
 The steps of the [niak_pipeline_subtype.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_pipeline_subtype.m) are as follows:
 * **Preprocessing of the data to create a "stack" map per network as input for the rest of the pipeline**, with the option of regressing confounds prior to subtyping. The stack map contains a Subjects x Voxels array.  See [niak_brick_network_stack.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_brick_network_stack.m) for more info.
-* **Generating the similarity matrix**, a Subjects x Subjects matrix to illustrate how similar subjects are to one another and how subjects can be clustered together.  See [niak_brick_similarity_matrix.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_brick_similarity_matrix.m) for more info.
 * **Clustering the subjects to form subtypes (or subgroups) within the dataset**  See [niak_brick_subtyping.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_brick_subtyping.m) for more info.
 * **Calculating the subtype "weights" for each subject**, a measure of the strength of the association between each subject to a given subtype.  See [niak_brick_subtype_weight.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_brick_subtype_weight.m) for more info.
 * **Statistical tests of association**, to test how subtypes may be related to variables of interest.  See [niak_brick_association_test.m](https://github.com/SIMEXP/niak/blob/subtype/extensions/subtype/niak_brick_association_test.m) for more info.
@@ -40,7 +39,7 @@ To specify the model files, add a subfield to the `files_in` structure. For exam
 ## Options
 The different options are passed through fields in the structure "opt".  
 
-The first option is the name of the folder where the results will be stored. Note that this folder does not need to be created before hand. Example:  
+The first option is the name of the folder where the results will be stored. Note that this folder does not need to be created beforehand. Example:  
 `opt.folder_out = 'data/subtype_results/'; % Where to store results`
 
 The second option is the scale of the networks specified in `files_in.data` (e.g. a brain partition of 5 networks is considered to be at scale 5). Example:  
