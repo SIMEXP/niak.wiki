@@ -14,6 +14,7 @@ The command to run the pipeline in a Matlab/Octave session is:
 * Individual maps (e.g. rmap_part, stability_maps, etc). 
 * A 3D binary mask
 * A model file (optional)
+* A .mat file with previously generated subtypes (optional)
 
 These inputs must be specified in a structure, with required subfields for `data` and `mask`, and optionally, `model`.
 
@@ -71,7 +72,7 @@ There are also options that may be specified for the calculation of Chi2 statist
 * The following flag turns on/off the generation of a contingency table and subsequent calculation of Cramer's V and Chi-2 statistics:  
 `opt.flag_chi2 = true;`
 * The index of the group column in `files_in.model` on which the contingency table is built.
-`opt.chi2.group_col_id = 'Group'; % the variable of interest in column 3 of the csv`
+`opt.chi2.group_col_id = 'Group'; % the name of variable of interest in the csv`
 
 ## Outputs
 A number a subfolders and files are created in the "opt.folder_out" directory. In the following, EXT will denote the extension associated with the file type of the functional images, e.g. ".nii" or ".nii.gz" for nifti. An exhaustive description of the outputs follows. Most of them may not be of interest. 
