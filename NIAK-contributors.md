@@ -1,6 +1,7 @@
 # People
 NIAK is developed by the [SIMEXP lab](http://simexp-lab.org), located at "[Unité de Neuroimagerie Fonctionnelle](http://www.unf-montreal.ca/)" (UNF), "[Centre de Recherche de l'Institut de Gériatrie de Montréal](http://www.criugm.qc.ca/)" (CRIUGM), "[Département d'Informatique et de Recherche Opérationnelle](http://www.iro.umontreal.ca/)" (DIRO), [Université de Montréal](http://www.umontreal.ca/). The following people have directly helped to develop NIAK, either through code or ideas&nbsp;: 
 * [Pierre Bellec](http://simexp-lab.org/brainwiki/doku.php?id=pierrebellec)
+* [Pierre-Olivier Quirion](https://github.com/poquirion)
 * [Christian Dansereau](https://github.com/cdansereau) 
 * [Yassine Benhajali](https://github.com/yassinebha) 
 * [Sebastian Urchs](https://github.com/surchs)
