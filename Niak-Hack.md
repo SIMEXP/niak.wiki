@@ -47,3 +47,28 @@ Run the job, and it will start the debugging mode after stopping in the breakpoi
 When running niak_test, to check if csv files have outputs different than 1.0000 or 0.0000
 
     />$ grep -nE  ",[0-1]\.0*[1-9]+" *.csv
+
+## Visualize outputs of the GLM-connectome pipeline
+
+Using MRIcron in the command line. All commands need to run from the result folder `scixx_scgxx_scfxx/<test_name>`
+
+ * To visualize the percentage of discovery :
+```
+  mricron ~/database/template.nii.gz -c -0 -o perc_disc*.nii* -c 5redyell -l 0.01 -h 0.3 -z &
+  mricron ~/database/white_template.nii.gz -c -0 -o perc_disc*.nii* -c 5redyell -l 0.01 -h 0.3 -z &
+```
+ * To visualize the partition :
+```
+  mricron ~/database/template.nii.gz -c -0 -o ../networks*.nii* -c NIH -l 0.9 -h 16 -z &
+  mricron ~/database/white_template.nii.gz -c -0 -o ../networks*.nii* -c NIH -l 0.9 -h 16 -z &
+```
+ * To visualize a t-test map, with FDR threshold and range from 0.01 to 5 (hot), combined with range from -5 to -0.01 (winter):
+```
+  mricron ~/database/template.nii.gz -c -0 -o fdr_*.nii.gz -c 5redyell -l 0.01 -h 5 -z -o fdr_*.nii* -c 2winter -l -5 -h -0.01 &
+  mricron ~/database/white_template.nii.gz -c -0 -o fdr_*.nii.gz -c 5redyell -l 0.01 -h 5 -z -o fdr_*.nii* -c 2winter -l -5 -h -0.01 &
+``` 
+ * To visualize a t-test map, without FDR threshold and range from 0.01 to 5 (hot), combined with range from -5 to -0.01 (winter):
+```
+  mricron ~/database/template.nii.gz -c -0 -o ttest_*.nii.gz -c 5redyell -l 2 -h 5 -z -o ttest_*.nii* -c 2winter -l -5 -h -2 &
+  mricron ~/database/white_template.nii.gz -c -0 -o ttest_*.nii.gz -c 5redyell -l 2 -h 5 -z -o ttest_*.nii* -c 2winter -l -5 -h -2 &
+```
